@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Wampar Sport</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+    <style>
+        .admin-card { background-color: #111827; border: 1px solid rgba(6,182,212,0.25); border-radius: 15px; padding: 30px; }
+        .form-control-admin { background-color: #1f2937; border: 1px solid rgba(255,255,255,0.1); color: #ffffff; border-radius: 8px; padding: 10px; width: 100%; margin-bottom: 10px; }
+        .form-control-admin:focus { outline: none; border-color: #06b6d4; }
+        .btn-accion { border: none; border-radius: 6px; padding: 8px 16px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: 0.3s; }
+        .btn-buscar { background-color: #06b6d4; color: white; }
+        .btn-modificar { background-color: #f97316; color: white; }
+        .btn-eliminar { background-color: #ef4444; color: white; }
+        .btn-buscar:hover { background-color: #0891b2; }
+        .btn-modificar:hover { background-color: #ea580c; }
+        .btn-eliminar:hover { background-color: #dc2626; }
+        .msg-admin { border-radius: 8px; padding: 10px 15px; margin-top: 10px; font-size: 0.9rem; display: none; }
+        .msg-ok { background-color: rgba(6,182,212,0.15); border: 1px solid rgba(6,182,212,0.4); color: #67e8f9; }
+        .msg-error { background-color: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <img src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="Logo" class="logo-navbar">
+        </a>
+        <span style="color:#f97316; font-family:'Bangers'; font-size:1.5rem; letter-spacing:2px;">Panel Admin</span>
+        <a href="{{ url_for('logout') }}" class="btn-banner ms-auto" style="padding:8px 20px;">Cerrar sesión</a>
+    </div>
+</nav>
+
+<div class="container" style="padding-top: 120px; padding-bottom: 60px;">
+    <h2 class="mb-5" style="font-family:'Bangers'; color:#f97316; letter-spacing:2px; font-size:2.5rem;">Panel de Administración</h2>
+
+    <div class="row g-4">
+
+        <!-- GESTIÓN DE USUARIOS -->
+        <div class="col-md-6">
+            <div class="admin-card">
+                <h4 style="color:#06b6d4; font-weight:900; margin-bottom:20px;">Gestión de usuarios</h4>
+
+                <input type="text" id="adminCorreo" class="form-control-admin" placeholder="Correo del usuario">
+                <input type="text" id="adminNombre" class="form-control-admin" placeholder="Nuevo nombre (para modificar)">
+                <input type="password" id="adminPassword" class="form-control-admin" placeholder="Nueva contraseña (para modificar)">
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:5px;">
+                    <button class="btn-accion btn-buscar" onclick="accionUsuario('buscar')">Buscar</button>
+                    <button class="btn-accion btn-modificar" onclick="accionUsuario('modificar')">Modificar</button>
+                    <button class="btn-accion btn-eliminar" onclick="accionUsuario('eliminar')">Eliminar</button>
+                </div>
+
+                <div id="msgAdmin" class="msg-admin"></div>
+
+                <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
+
+                <h5 style="color:#06b6d4; font-weight:900; margin-bottom:15px;">Usuarios registrados ({{ usuarios|length }})</h5>
+                {% if usuarios %}
+                <table class="table table-dark table-hover">
+                    <thead><tr><th>Nombre</th><th>Correo</th></tr></thead>
+                    <tbody id="tablaUsuarios">
+                        {% for u in usuarios %}
+                        <tr>
+                            <td>{{ u.nombre }}</td>
+                            <td>{{ u.correo }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="color:#9ca3af;">No hay usuarios registrados aún.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- MENSAJES DE CONTACTO -->
+        <div class="col-md-6">
+            <div class="admin-card">
+                <h4 style="color:#06b6d4; font-weight:900; margin-bottom:20px;">Mensajes de contacto ({{ contactos|length }})</h4>
+                {% if contactos %}
+                {% for c in contactos %}
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding:12px 0;">
+                    <p style="color:#f97316; font-weight:700; margin:0;">{{ c.nombre }} — {{ c.correo }}</p>
+                    <p style="color:#e5e7eb; margin:5px 0 0;">{{ c.mensaje }}</p>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p style="color:#9ca3af;">No hay mensajes aún.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="container text-center">
+        <p class="mb-0">© 2026 Wampar Sport — Panel Admin</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function accionUsuario(accion) {
+    const correo = document.getElementById("adminCorreo").value.trim();
+    const nombre = document.getElementById("adminNombre").value.trim();
+    const password = document.getElementById("adminPassword").value.trim();
+    const msg = document.getElementById("msgAdmin");
+
+    if (!correo) {
+        mostrarMsg("Ingresa el correo del usuario.", false);
+        return;
+    }
+
+    fetch("/api/admin/usuario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accion, correo, nombre, password })
+    })
+    .then(r => r.json())
+    .then(data => {
+        mostrarMsg(data.mensaje, data.success);
+        if (data.success && (accion === "buscar") && data.usuario) {
+            document.getElementById("adminNombre").value = data.usuario.nombre;
+        }
+        if (data.success && accion !== "buscar") {
+            setTimeout(() => location.reload(), 1000);
+        }
+    });
+}
+
+function mostrarMsg(texto, ok) {
+    const msg = document.getElementById("msgAdmin");
+    msg.textContent = texto;
+    msg.className = "msg-admin " + (ok ? "msg-ok" : "msg-error");
+    msg.style.display = "block";
+}
+</script>
+</body>
+</html>

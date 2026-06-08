@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wampar Sport</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top custom-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#inicio">
+            <img src="{{ url_for('static', filename='img/logo.jpeg') }}" alt="Logo Wampar Sport" class="logo-navbar">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menuNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
+                <li class="nav-item"><a class="nav-link" href="#nosotros">Nosotros</a></li>
+                <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link" href="#ubicacion">Ubicación</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                <li class="nav-item ms-3">
+                    {% if nombre %}
+                        <span style="color:#06b6d4; font-weight:700; font-size:0.9rem; margin-right:12px;">Hola, {{ nombre }}</span>
+                        <a href="{{ url_for('logout') }}" class="btn-banner" style="padding:8px 18px; font-size:0.85rem;">Salir</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn-banner" style="padding:8px 18px; font-size:0.85rem;">Iniciar sesión</a>
+                    {% endif %}
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- BANNER -->
+<section class="banner" id="inicio">
+    <div class="contenido-banner">
+        <h1>Personaliza tu equipo</h1>
+        <p>Diseños únicos, calidad deportiva y sublimación profesional para equipos, eventos y promociones.</p>
+        <a href="#catalogo" class="btn-banner">Ver Catálogo</a>
+    </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="py-5" id="nosotros">
+    <div class="container nosotros-box">
+        <h2 class="text-center">Sobre Nosotros</h2>
+        <p class="text-center">
+            En <strong>Wampar Sport</strong> nos apasiona el deporte y la personalización.
+            Somos una empresa especializada en sublimación de camisetas deportivas,
+            shorts, bividi y banderolas, ofreciendo productos únicos que combinan
+            calidad, resistencia y estilo.
+        </p>
+        <p class="text-center">
+            Nuestro compromiso es brindar a cada cliente prendas que reflejen su identidad,
+            ya sea para equipos deportivos, eventos, empresas o uso personal.
+            Trabajamos con materiales de primera y técnicas modernas de sublimación
+            que garantizan colores vibrantes y diseños duraderos.
+        </p>
+    </div>
+</section>
+
+<!-- CATALOGO -->
+<section class="py-5 bg-light" id="catalogo">
+    <div class="container">
+        <h2 class="text-center mb-5">Catálogo Deportivo</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='img/CAMISETA.jpg') }}" class="card-img-top" alt="Camiseta sublimada">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Camiseta</h5>
+                        <p class="precio">Precio: S/ 9</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='img/CAMISETA_Y_SHORT.jpg') }}" class="card-img-top" alt="Conjunto deportivo">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Camiseta + Short</h5>
+                        <p class="precio">Precio: S/ 16</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='img/BIVIDI.jpg') }}" class="card-img-top" alt="Bividi sublimado">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Bividi</h5>
+                        <p class="precio">Precio: S/ 8</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='img/SHORT.jpg') }}" class="card-img-top" alt="Short sublimado">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Short</h5>
+                        <p class="precio">Precio: S/ 7</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ url_for('static', filename='img/BANDEROLA.jpg') }}" class="card-img-top" alt="Banderola sublimada">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Banderola</h5>
+                        <p class="precio">Precio: S/ 15</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- UBICACION -->
+<section class="py-5" id="ubicacion">
+    <div class="container">
+        <h2 class="text-center mb-5">Ubicación</h2>
+        <p class="text-center mb-4">Encuéntranos en Gamarra, La Victoria, Edificio "Pigas" puesto numero 410.</p>
+        <div class="ratio ratio-16x9 shadow rounded overflow-hidden">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7803.326538526856!2d-77.01995375480536!3d-12.06667386087673!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c89ec2a832cf%3A0x64b6a4e4b20a589d!2sGamarra%2C%20La%20Victoria%2015018!5e0!3m2!1ses-419!2spe!4v1777979485366!5m2!1ses-419!2spe"
+            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="py-5 bg-light" id="contacto">
+    <div class="container">
+        <h2 class="text-center mb-5">Contáctanos</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+
+                {% if nombre %}
+                <!-- Usuario registrado: ve el formulario -->
+                <form id="formContacto">
+                    <div class="mb-4">
+                        <label class="form-label">Mensaje</label>
+                        <textarea class="form-control" id="mensaje" rows="5" placeholder="Escribe tu mensaje aquí..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-principal">Enviar mensaje</button>
+                    <p id="respuestaFormulario" class="mt-3"></p>
+                </form>
+
+                {% else %}
+                <!-- Usuario NO registrado: mensaje de aviso -->
+                <div style="background-color:#111827; border:1px solid rgba(6,182,212,0.3); border-radius:15px; padding:40px; text-align:center;">
+                    <p style="font-size:2rem; margin-bottom:15px;">✉️</p>
+                    <h4 style="color:#ffffff; font-weight:900; margin-bottom:12px;">¿Quieres contactarnos?</h4>
+                    <p style="color:#9ca3af; margin-bottom:25px; line-height:1.7;">
+                        Para enviarnos un mensaje necesitas tener una cuenta en Wampar Sport.
+                        Es rápido y gratuito.
+                    </p>
+                    <div style="display:flex; gap:15px; justify-content:center; flex-wrap:wrap;">
+                        <a href="{{ url_for('registro') }}" class="btn-banner" style="padding:12px 28px;">Crear cuenta</a>
+                        <a href="{{ url_for('login') }}" style="background-color:transparent; color:#06b6d4; border:2px solid #06b6d4; padding:12px 28px; border-radius:6px; font-weight:800; text-decoration:none; transition:0.3s;">Ya tengo cuenta</a>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container text-center">
+        <p class="mb-1">© 2026 Wampar Sport</p>
+        <p class="mb-0">Sublimación deportiva en Gamarra</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+{% if nombre %}
+const formContacto = document.getElementById("formContacto");
+const respuestaFormulario = document.getElementById("respuestaFormulario");
+
+formContacto.addEventListener("submit", function(evento) {
+    evento.preventDefault();
+    const mensaje = document.getElementById("mensaje").value.trim();
+
+    if (mensaje === "") {
+        respuestaFormulario.textContent = "Por favor escribe un mensaje.";
+        respuestaFormulario.style.color = "red";
+        return;
+    }
+
+    fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nombre: "{{ nombre }}", correo: "", mensaje: mensaje })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            respuestaFormulario.textContent = "¡Mensaje enviado correctamente!";
+            respuestaFormulario.style.color = "#06b6d4";
+            formContacto.reset();
+        }
+    })
+    .catch(() => {
+        respuestaFormulario.textContent = "Ocurrió un error al enviar el mensaje.";
+        respuestaFormulario.style.color = "red";
+    });
+});
+{% endif %}
+</script>
+</body>
+</html>
